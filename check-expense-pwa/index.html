@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ระบบบันทึกผลตรวจ & ค่าใช้จ่าย</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0f9d58">
+  <style>
+    :root { --primary: #0f9d58; --bg: #f8fafc; --card: #ffffff; --text: #1e293b; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); max-width: 540px; margin: 0 auto; padding: 16px; }
+    h2 { margin: 0 0 12px; font-size: 1.25rem; color: var(--primary); }
+    .summary-box { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .stat { background: var(--card); padding: 12px; border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); text-align: center; }
+    .stat small { color: #64748b; display: block; font-size: 0.8rem; }
+    .stat strong { font-size: 1.2rem; color: var(--text); }
+    form { background: var(--card); padding: 16px; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); margin-bottom: 20px; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-top: 10px; color: #475569; }
+    input, select, textarea { width: 100%; padding: 10px; margin-top: 4px; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; font-size: 0.95rem; font-family: inherit; }
+    button { width: 100%; padding: 12px; margin-top: 16px; background: var(--primary); color: #fff; border: none; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+    button:disabled { background: #94a3b8; cursor: not-allowed; }
+    .card { background: var(--card); padding: 14px; border-radius: 10px; margin-bottom: 10px; box-shadow: 0 1px 2px rgba(0,0,0,0.06); border-left: 4px solid var(--primary); }
+    .card-header { display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
+    .badge { font-size: 0.75rem; padding: 2px 8px; border-radius: 99px; background: #e2e8f0; }
+    .badge.pass { background: #dcfce7; color: #166534; }
+    .badge.fail { background: #fee2e2; color: #991b1b; }
+    .badge.wait { background: #fef9c3; color: #854d0e; }
+    .meta { font-size: 0.82rem; color: #64748b; margin-top: 4px; }
+    .note { font-size: 0.85rem; color: #334155; margin-top: 6px; background: #f1f5f9; padding: 6px 8px; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <h2>บันทึกผลตรวจ & ค่าใช้จ่าย</h2>
+
+  <div class="summary-box">
+    <div class="stat">
+      <small>รายการทั้งหมด</small>
+      <strong id="totalCount">0</strong>
+    </div>
+    <div class="stat">
+      <small>ยอดค่าใช้จ่ายรวม</small>
+      <strong id="totalAmount">0 ฿</strong>
+    </div>
+  </div>
+
+  <form id="recordForm">
+    <label>วันที่ (Date)</label>
+    <input type="date" name="Date" id="dateInput" required>
+
+    <label>รายการ / หัวข้อที่ตรวจ (Item Name)</label>
+    <input type="text" name="Item_Name" placeholder="เช่น ตรวจเช็กระยะ, เปลี่ยนถ่ายน้ำมันเครื่อง" required>
+
+    <label>หมวดหมู่ (Category)</label>
+    <select name="Category" required>
+      <option value="ตรวจเช็ก">ตรวจเช็ก</option>
+      <option value="ซ่อมบำรุง">ซ่อมบำรุง</option>
+      <option value="ค่าบริการ">ค่าบริการ</option>
+      <option value="อื่นๆ">อื่นๆ</option>
+    </select>
+
+    <label>ผลตรวจ (Result)</label>
+    <select name="Result" required>
+      <option value="ผ่าน">ผ่าน</option>
+      <option value="ไม่ผ่าน">ไม่ผ่าน</option>
+      <option value="รอดำเนินการ">รอดำเนินการ</option>
+    </select>
+
+    <label>ค่าใช้จ่าย - บาท (Amount)</label>
+    <input type="number" name="Amount" step="0.01" min="0" value="0" placeholder="0.00" required>
+
+    <label>หมายเหตุ (Note)</label>
+    <textarea name="Note" rows="2" placeholder="รายละเอียดเพิ่มเติม (ถ้ามี)"></textarea>
+
+    <button type="submit" id="submitBtn">บันทึกข้อมูลลง Sheet</button>
+  </form>
+
+  <h2>รายการล่าสุด</h2>
+  <div id="listContainer">กำลังโหลดข้อมูล...</div>
+
+  <script src="app.js"></script>
+</body>
+</html>

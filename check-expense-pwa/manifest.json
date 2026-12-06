@@ -1,0 +1,15 @@
+{
+  "name": "ระบบบันทึกผลตรวจ & ค่าใช้จ่าย",
+  "short_name": "บันทึกผลตรวจ",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f9d58",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/2991/2991112.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
